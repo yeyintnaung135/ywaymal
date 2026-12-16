@@ -1,163 +1,91 @@
-import React from 'react';
-import "../css/open-iconic-bootstrap.min.css";
-import "../css/animate.css";
+import React, { useEffect, useState } from 'react';
+import '../css/open-iconic-bootstrap.min.css';
+import '../css/animate.css';
+import '../css/owl.carousel.min.css';
+import '../css/owl.theme.default.min.css';
+import '../css/magnific-popup.css';
+import '../css/aos.css';
+import '../css/ionicons.min.css';
+import '../css/bootstrap-datepicker.css';
+import '../css/jquery.timepicker.css';
+import '../css/flaticon.css';
+import '../css/icomoon.css';
+import '../css/style.css';
+import apiurl from '../helpers/apiurl';
+import axios from 'axios';
 
-import "../css/owl.carousel.min.css";
-import "../css/owl.theme.default.min.css";
-import "../css/magnific-popup.css";
-import "../css/aos.css";
-import "../css/ionicons.min.css";
-import "../css/bootstrap-datepicker.css";
-import "../css/jquery.timepicker.css";
-import "../css/flaticon.css";
-import "../css/icomoon.css";
-import "../css/style.css";
-import apiurl from '../helpers/apiurl'
-import axios from "axios"
+function Ads() {
+  const [ads, setAds] = useState([]);
+  const [secads, setSecads] = useState([]);
 
-class Ads extends React.Component {
-    constructor(props) {
-        super(props);
-        this.state = {
-            ads: [],
-            secads: []
-        }
-    }
+  useEffect(() => {
+    axios({
+      method: 'post',
+      url: apiurl + '/api/getadver',
+      data: { token: 'feef' },
+      headers: {
+        Authorization: 'Bearer ' + localStorage.getItem('logintoken'),
+      },
+    }).then((res) => {
+      setAds(res.data.ads);
+      setSecads(res.data.secads);
+    });
+  }, []);
 
+  const renderCarouselItems = (items) =>
+    items.map((item, key) => (
+      <div className={`carousel-item${key === 0 ? ' active' : ''}`} key={item.id || key}>
+        <a href={item.link}>
+          <img
+            className="d-block w-100"
+            src={apiurl + '/backend/admin/ads/' + item.image}
+            alt="Advertisement"
+            style={{ height: '300px', width: key === 0 ? '80%' : undefined }}
+          />
+        </a>
+      </div>
+    ));
 
-//will fire before render
-    componentWillMount() {
-        this.getNews();
-    }
-
-//get data from server
-
-
-    getNews() {
-        axios({
-            method: 'post',
-            url: apiurl + '/api/getadver',
-            data: {
-                token: 'feef'
-            }, headers: {
-                'Authorization': 'Bearer ' + localStorage.getItem('logintoken')
-
-            }
-        })
-            .then(res => {
-                                                this.setState({ads: res.data.ads})
-                this.setState({secads: res.data.secads})
-            })
-            }
-    render() {
-        return (
-            <div className="to_hide_ads">
-                <div>
-                    <div id="ads1" class="carousel carousel-fade slide " data-ride="carousel" style={{height: '300px'}}>
-                        <div class="carousel-inner">
-                            {this.state.ads.map(
-                                (item, key) => {
-                                    if (key === 0) {
-                                        return (
-                                            <div class="carousel-item active">
-                                              <a href={item.link}>
-                                                <img class="d-block w-100"
-                                                     src={apiurl + '/backend/admin/ads/' + item.image}
-                                                     alt="First slide"
-                                                     style={{height: '300px',width:'80%'}}/>
-                                              </a>
-                                            </div>
-                                        )
-                                    }
-                                    else
-                                        {
-                                            return (
-                                                <div class="carousel-item">
-                                                    <a href={item.link}>
-
-                                                    <img class="d-block w-100"
-                                                         src={apiurl + '/backend/admin/ads/' + item.image}
-                                                         alt="First slide"
-                                                         style={{height: '300px'}}/>
-                                                    </a>
-
-                                                </div>
-                                            )
-                                        }
-
-
-                                }
-                            )}
-                        </div>
-                        <a class="carousel-control-prev" href="#ads1" role="button" data-slide="prev">
-                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                            <span class="sr-only">Previous</span>
-                        </a>
-                        <a class="carousel-control-next" href="#ads1" role="button" data-slide="next">
-                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                            <span class="sr-only">Next</span>
-                        </a>
-                    </div>
-                </div>
-                <div>
-                    <div id="ads2" class="carousel carousel-fade slide" data-ride="carousel" style={{height: '300px'}}>
-
-                        <div class="carousel-inner">
-                            {this.state.secads.map(
-                                (i, k) => {
-                                    if (k === 0) {
-                                        return (
-                                            <div class="carousel-item active">
-                                                <a href={i.link}>
-
-                                                <img class="d-block w-100"
-                                                     src={apiurl + '/backend/admin/ads/' + i.image}
-                                                     alt="First slide"
-                                                     style={{height: '300px'}}/>
-                                                </a>
-                                            </div>
-                                        )
-                                    }
-                                    else
-                                    {
-                                        return (
-                                            <div class="carousel-item">
-                                                <a href={i.link}>
-
-                                                <img class="d-block w-100"
-                                                     src={apiurl + '/backend/admin/ads/' + i.image}
-                                                     alt="First slide"
-                                                     style={{height: '300px'}}/>
-                                                </a>
-
-                                            </div>
-                                        )
-                                    }
-
-
-                                }
-                            )}
-                        </div>
-                        <a class="carousel-control-prev" href="#ads2" role="button" data-slide="prev">
-                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                            <span class="sr-only">Previous</span>
-                        </a>
-                        <a class="carousel-control-next" href="#ads2" role="button" data-slide="next">
-                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                            <span class="sr-only">Next</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        )
-    }
-
-
+  return (
+    <div className="to_hide_ads">
+      <div>
+        <div
+          id="ads1"
+          className="carousel carousel-fade slide"
+          data-ride="carousel"
+          style={{ height: '300px' }}
+        >
+          <div className="carousel-inner">{renderCarouselItems(ads)}</div>
+          <a className="carousel-control-prev" href="#ads1" role="button" data-slide="prev">
+            <span className="carousel-control-prev-icon" aria-hidden="true" />
+            <span className="sr-only">Previous</span>
+          </a>
+          <a className="carousel-control-next" href="#ads1" role="button" data-slide="next">
+            <span className="carousel-control-next-icon" aria-hidden="true" />
+            <span className="sr-only">Next</span>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div
+          id="ads2"
+          className="carousel carousel-fade slide"
+          data-ride="carousel"
+          style={{ height: '300px' }}
+        >
+          <div className="carousel-inner">{renderCarouselItems(secads)}</div>
+          <a className="carousel-control-prev" href="#ads2" role="button" data-slide="prev">
+            <span className="carousel-control-prev-icon" aria-hidden="true" />
+            <span className="sr-only">Previous</span>
+          </a>
+          <a className="carousel-control-next" href="#ads2" role="button" data-slide="next">
+            <span className="carousel-control-next-icon" aria-hidden="true" />
+            <span className="sr-only">Next</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export default Ads;
-
-
-
-
-
