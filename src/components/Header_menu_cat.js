@@ -48,42 +48,17 @@ class Header_menu_cat extends React.Component {
                 window.$('.changeMe').css("font-family", "Masterpiece Uni Sans,Myanmar3");
 
 
-                console.log('font change');
-            });
+                            });
             window.$(".zaw").click(function () {
                 window.$('.changeMe').css("font-family", "Zawgyi-One");
 
-                console.log('font change');
-
+                
             });
         })
 
 
     }
 
-
-    //tem hidden
-    handletownships() {
-        console.log('handle ts fire');
-        console.log(this.refs.ts.value);
-        return axios({
-            method: 'post',
-            url: apiurl + '/api/getwhilecityselected',
-            data: {
-                cid: this.refs.ts.value,
-                sid: 'empty',
-                token: localStorage.getItem('logintoken')
-            }, headers: {
-                'Authorization': 'Bearer ' + localStorage.getItem('logintoken')
-            }
-        })
-            .then(res => {
-                console.log(res.data);
-                // localStorage.setItem('logintoken',res.data)
-            });
-    }
-
-    //temp hidden this
 
     //get cities
     getcities(id) {
@@ -97,13 +72,10 @@ class Header_menu_cat extends React.Component {
             }
         })
             .then(res => {
-                console.log('responses from server for cities');
-                this.setState({cities: res.data});
-                console.log(res.data);
-                // localStorage.setItem('logintoken',res.data)
+                                this.setState({cities: res.data});
+                                // localStorage.setItem('logintoken',res.data)
             })
-        console.log(this.state.runvideos);
-    }
+            }
 
     //get cities
     //get staes
@@ -118,13 +90,10 @@ class Header_menu_cat extends React.Component {
             }
         })
             .then(res => {
-                console.log('responses from server for cities');
-                this.setState({ssts: res.data});
-                console.log(res.data);
-                // localStorage.setItem('logintoken',res.data)
+                                this.setState({ssts: res.data});
+                                // localStorage.setItem('logintoken',res.data)
             })
-        console.log(this.state.runvideos);
-    }
+            }
 
     //get cities
 
@@ -140,19 +109,15 @@ class Header_menu_cat extends React.Component {
             }
         })
             .then(res => {
-                console.log('responses from server for names');
-                this.setState({names: res.data});
-                console.log(res.data);
-                // localStorage.setItem('logintoken',res.data)
+                                this.setState({names: res.data});
+                                // localStorage.setItem('logintoken',res.data)
             })
-        console.log(this.state.runvideos);
-    }
+            }
 
     //get cities
     //get cities
     getconnumbers(id) {
-        console.log('get connumberr fire');
-        return axios({
+                return axios({
             method: 'post',
             url: apiurl + '/api/getconnumbers' + id,
             data: {
@@ -162,17 +127,13 @@ class Header_menu_cat extends React.Component {
             }
         })
             .then(res => {
-                console.log('responses from server for con no ');
-                this.setState({connumbers: res.data});
-                console.log(res.data);
-                // localStorage.setItem('logintoken',res.data)
+                                this.setState({connumbers: res.data});
+                                // localStorage.setItem('logintoken',res.data)
             })
-        console.log(this.state.runvideos);
-    }
+            }
 
     getcons(id) {
-        console.log('get cons fire');
-        return axios({
+                return axios({
             method: 'post',
             url: apiurl + '/api/getcons' + id,
             data: {
@@ -182,17 +143,13 @@ class Header_menu_cat extends React.Component {
             }
         })
             .then(res => {
-                console.log('responses from server for cons');
-                this.setState({cons: res.data});
-                console.log(res.data);
-                // localStorage.setItem('logintoken',res.data)
+                                this.setState({cons: res.data});
+                                // localStorage.setItem('logintoken',res.data)
             })
-        console.log(this.state.runvideos);
-    }
+            }
 
     getwhencitychange(){
-        console.log("while cities is selected");
-        if(this.refs.cities.value !== 'none'){
+                if(this.refs.cities.value !== 'none'){
             if(this.refs.cities.value.includes('c')){
                 return axios({
                     method: 'post',
@@ -205,8 +162,7 @@ class Header_menu_cat extends React.Component {
                     }
                 })
                     .then(res => {
-                        console.log(res.data);
-                        this.setState({'cons':res.data.cons});
+                                                this.setState({'cons':res.data.cons});
                         this.setState({'connumbers':res.data.con_numbers});
                         this.setState({'names':res.data.nn});
                         // localStorage.setItem('logintoken',res.data)
@@ -223,8 +179,7 @@ class Header_menu_cat extends React.Component {
                     }
                 })
                     .then(res => {
-                        console.log(res.data);
-                        this.setState({'cons':res.data.cons});
+                                                this.setState({'cons':res.data.cons});
                         this.setState({'connumbers':res.data.con_numbers});
                         this.setState({'names':res.data.nn});
                         // localStorage.setItem('logintoken',res.data)
@@ -244,8 +199,7 @@ class Header_menu_cat extends React.Component {
 
 
     getwhenstatechange() {
-        console.log("while State is selected");
-        if (this.refs.states.value !== 'none') {
+                if (this.refs.states.value !== 'none') {
             return axios({
                 method: 'post',
                 url: apiurl + '/api/getwhilecityselected',
@@ -257,9 +211,7 @@ class Header_menu_cat extends React.Component {
                 }
             })
                 .then(res => {
-                    console.log(res.data);
-                    console.log('responses from server for states');
-                    this.refs.cities.value = 'none';
+                                                            this.refs.cities.value = 'none';
 
                     this.setState({'cons': res.data.cons});
                     var id = '';
@@ -281,8 +233,7 @@ class Header_menu_cat extends React.Component {
     }
 
     getwhenconnumberschange() {
-        console.log("while connumber is selected");
-        if (this.refs.connumbers.value !== 'none') {
+                if (this.refs.connumbers.value !== 'none') {
             return axios({
                 method: 'post',
                 url: apiurl + '/api/getwhenconnumberschange',
@@ -293,8 +244,7 @@ class Header_menu_cat extends React.Component {
                 }
             })
                 .then(res => {
-                    console.log(res.data);
-                    this.setState({'cons': res.data.cons});
+                                        this.setState({'cons': res.data.cons});
                     this.setState({'names': res.data.nn});
 
                     // localStorage.setItem('logintoken',res.data)
@@ -312,8 +262,7 @@ class Header_menu_cat extends React.Component {
     }
 
     getwhenconchange() {
-        console.log("while con is selected");
-        if (this.refs.cons.value !== 'none') {
+                if (this.refs.cons.value !== 'none') {
             return axios({
                 method: 'post',
                 url: apiurl + '/api/getwhenconchange',
@@ -324,8 +273,7 @@ class Header_menu_cat extends React.Component {
                 }
             })
                 .then(res => {
-                    console.log(res.data);
-                    this.setState({'names': res.data.nn});
+                                        this.setState({'names': res.data.nn});
 
                     // localStorage.setItem('logintoken',res.data)
                 })
@@ -338,15 +286,10 @@ class Header_menu_cat extends React.Component {
 
 
         }
-        console.log(this.refs.cons.value)
-    }
+            }
 
     handlesearch() {
-        console.log(this.refs.cities.value)
-        console.log(this.refs.cons.value)
-        console.log(this.refs.connumbers.value)
-        console.log(this.refs.names.value)
-        return window.location.assign('https://www.ywaymal.com/search_result/' + this.refs.cities.value + '/' + this.refs.cons.value + '/' + this.refs.connumbers.value + '/' + this.refs.names.value + '/')
+                                        return window.location.assign('https://www.ywaymal.com/search_result/' + this.refs.cities.value + '/' + this.refs.cons.value + '/' + this.refs.connumbers.value + '/' + this.refs.names.value + '/')
     }
 
     //get cities
@@ -430,21 +373,6 @@ class Header_menu_cat extends React.Component {
 
                         <div style={{width: '100%'}}>
                             <div class="form-row">
-                                {/*<div class="col-sm-4 col-lg-2 mt-3 mt-md-0">*/}
-                                {/*<select ref='states' onChange={this.getwhenstatechange} class="btn btn-lg btn-danger input-lg yk-background" id="sel1" style={{*/}
-                                {/*width: '100%', fontSize: '13px',*/}
-                                {/*fontWeight: 'bolder'*/}
-                                {/*}} required={'required'}>*/}
-                                {/*<option value="none">States&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    </option>*/}
-                                {/*{this.state.ssts.map((value) => {*/}
-                                {/*// zawgyi error*/}
-
-                                {/*return (*/}
-                                {/*<option className="changeMe" value={value.id} >{value.name}</option>*/}
-                                {/*)*/}
-                                {/*})}*/}
-                                {/*</select>*/}
-                                {/*</div>*/}
                                 <div class="col-6 col-sm-4 col-lg-2 mt-3 mt-md-0">
                                     <select ref='cities' onChange={this.getwhencitychange}
                                             class="btn btn-lg btn-danger input-lg yk-background" id="sel1" style={{
@@ -533,37 +461,6 @@ class Header_menu_cat extends React.Component {
 
                 </div>
                 {/*menu*/}
-
-                {/*search*/}
-                {/*<div class="col-sm-12 col-md-8" style={{paddingTop: '32px'}}>*/}
-                {/*<form style={{width: '100%', paddingLeft: '12px', paddingRight: '12px'}}>*/}
-                {/*<div class="input-group">*/}
-                {/*<input type="search" placeholder="What're you searching for?" aria-describedby="button-addon5"*/}
-                {/*class="form-control"/>*/}
-                {/*<div class="input-group-append">*/}
-                {/*<button id="button-addon5" type="submit" class="btn btn-danger"><i class="fa fa-search"></i>Search*/}
-                {/*</button>*/}
-                {/*</div>*/}
-                {/*</div>*/}
-                {/*</form>*/}
-                {/*</div>*/}
-
-                {/*<div class="col-sm-12 col-md-3 yk-menu-test mt-sm-4 mt-md-0">*/}
-                {/*<div class="pt-md-4">*/}
-                {/*<a href="home" class={"btn btn-default yk-temp-menu " + props.name.one} style={{color: '#7f7f7f'}}*/}
-                {/*>*/}
-                {/*<span class="fa fa-home"></span>*/}
-                {/*<br></br>*/}
-                {/*Home</a>*/}
-                {/*<a href="about_us" className={"btn btn-default yk-temp-menu " + props.name.two}*/}
-                {/*style={{color: '#7f7f7f'}}><span*/}
-                {/*class="fa fa-info-circle"></span><br></br>About</a>*/}
-                {/*<a href="contact_us" class={"btn btn-default yk-temp-menu " + props.name.three}*/}
-                {/*style={{color: '#7f7f7f'}}><span*/}
-                {/*class="fa fa-phone"></span><br></br>Contact</a>*/}
-                {/*</div>*/}
-                {/*</div>*/}
-                {/*search*/}
 
             </div>
         )

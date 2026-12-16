@@ -12,10 +12,8 @@ import "../css/jquery.timepicker.css";
 import "../css/flaticon.css";
 import "../css/icomoon.css";
 import "../css/style.css";
-import {Link} from "react-router-dom";
 import apiurl from '../helpers/apiurl'
 import axios from "axios"
-import EllipsisText from "react-ellipsis-text";
 
 class Ads extends React.Component {
     constructor(props) {
@@ -47,15 +45,10 @@ class Ads extends React.Component {
             }
         })
             .then(res => {
-                console.log('responses from server for ads');
-                console.log(res)
-                this.setState({ads: res.data.ads})
+                                                this.setState({ads: res.data.ads})
                 this.setState({secads: res.data.secads})
-                // console.log(this.state.sliders[0].id);
-                // localStorage.setItem('logintoken',res.data)
             })
-        console.log('getads')
-    }
+            }
     render() {
         return (
             <div className="to_hide_ads">

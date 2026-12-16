@@ -16,20 +16,14 @@ import Topnews from "./topnews";
 import Categories from "./Categories";
 import Ads from "./Ads";
 import Header_menu_cat from "./Header_menu_cat";
-import MainSlider from "./MainSlider";
 import Footerpage from "./footerpage";
 import apiurl from "../helpers/apiurl";
-import Addvotetoserver from "../helpers/Addvotetoserver";
-import {connect} from 'react-redux';
 import axios from "axios";
 import {Link} from "react-router-dom";
-import {redirecttologinifnotauth} from '../helpers/redirecttologinifnotauth'
-import Tooglevoteform from "./togglevoteform";
-import {FacebookShareButton} from 'react-share';
 import EllipsisText from "react-ellipsis-text";
 
 
-class Globalnews extends React.Component {
+class Localnews extends React.Component {
 
     constructor(props, context) {
         super(props, context);
@@ -44,7 +38,7 @@ class Globalnews extends React.Component {
             todosPerPage: 12,//contents per page
 
         }
-        this.handleClick=this.handleClick.bind(this);
+          this.handleClick=this.handleClick.bind(this);
 
     }
 
@@ -54,15 +48,10 @@ class Globalnews extends React.Component {
 
 
     componentWillMount() {
-        //start page this method will firstly fire
-        //if not authenciate rediret to login from
-        // redirecttologinifnotauth();
-
         var loader = function () {
             setTimeout(function () {
                 window.$('#ftco-loader').removeClass('show');
-                console.log('fff');
-            }, 3000);
+                            }, 3000);
         };
         loader();
 
@@ -85,8 +74,7 @@ class Globalnews extends React.Component {
 
     handleClick(event) {
         // pagination.event
-        console.log(event.target.id)
-        this.setState({
+                this.setState({
             currentPage: event.target.id
         });
 
@@ -100,7 +88,7 @@ class Globalnews extends React.Component {
         if (this.state.runvideos) {
             axios({
                 method: 'post',
-                url: apiurl + '/api/globalnews',
+                url: apiurl + '/api/localnews',
                 data: {
                     token: localStorage.getItem('logintoken')
                 }, headers: {
@@ -108,18 +96,13 @@ class Globalnews extends React.Component {
                 }
             })
                 .then(res => {
-                    console.log('responses from server for localnes');
-                    this.setState({videos: res.data})
-                    console.log(res.data)
-                    this.setState({runvideos: false});
-                    console.log('fef');
-                    // localStorage.setItem('logintoken',res.data)
+                                        this.setState({videos: res.data})
+                                        this.setState({runvideos: false});
+                                        // localStorage.setItem('logintoken',res.data)
                 })
-            console.log(this.state.runvideos)
-        }
+                    }
         else {
-            console.log(this.state.videos.length)
-        }
+                    }
 
     }
 
@@ -288,7 +271,7 @@ class Globalnews extends React.Component {
                         <div className="col-sm-12">
                             <div className="col-md-12 pt-0 " style={{textAlign: 'center'}}>
                                 <h5 className="yk-title-text" style={{textAlign: 'center'}}>
-                                    Global News </h5>
+                                   Local News </h5>
                             </div>
 
 
@@ -367,5 +350,5 @@ class Globalnews extends React.Component {
 
 
 
-export default Globalnews;
+export default Localnews;
 

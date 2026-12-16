@@ -11,7 +11,6 @@ import "../css/jquery.timepicker.css";
 import "../css/flaticon.css";
 import "../css/icomoon.css";
 import "../css/style.css";
-import {Link} from "react-router-dom";
 import apiurl from '../helpers/apiurl'
 
 import axios from "axios"
@@ -49,14 +48,10 @@ class Topnews extends React.Component {
                 }
             })
                 .then(res => {
-                    console.log('responses from server for videos');
-                    this.setState({news: res.data})
+                                        this.setState({news: res.data})
                     this.setState({runnews: false});
-                    // console.log(this.state.sliders[0].id);
-                    // localStorage.setItem('logintoken',res.data)
                 })
-            console.log('getnews')
-        }
+                    }
         else {
         }
 
@@ -65,7 +60,7 @@ class Topnews extends React.Component {
     render() {
         return (
 
-            <div style={{border: '2px solid #c7baaf47;padding: 12px'}}>
+            <div style={{border: '2px solid #c7baaf47', padding: '12px'}}>
                 <h4 class="yk-title-text">Top News</h4>
                 {this.state.news.map((item, key) =>{
                     // check our news or other news

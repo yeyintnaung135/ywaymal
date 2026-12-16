@@ -16,20 +16,14 @@ import Topnews from "./topnews";
 import Categories from "./Categories";
 import Ads from "./Ads";
 import Header_menu_cat from "./Header_menu_cat";
-import MainSlider from "./MainSlider";
 import Footerpage from "./footerpage";
 import apiurl from "../helpers/apiurl";
-import Addvotetoserver from "../helpers/Addvotetoserver";
 import {connect} from 'react-redux';
 import axios from "axios";
-import {Link} from "react-router-dom";
-import {redirecttologinifnotauth} from '../helpers/redirecttologinifnotauth'
-import Tooglevoteform from "./togglevoteform";
-import {FacebookShareButton} from 'react-share';
 import EllipsisText from "react-ellipsis-text";
 
 
-class Threeminsvideos extends React.Component {
+class Oneminvideos extends React.Component {
 
     constructor(props, context) {
         super(props, context);
@@ -48,19 +42,13 @@ class Threeminsvideos extends React.Component {
         this.handleClick = this.handleClick.bind(this);
         this.handleAddVote = this.handleAddVote.bind(this);
         this.handleDeleteVote = this.handleDeleteVote.bind(this);
-        this.toggelVote = this.toggelVote.bind(this);
         this.modeltohide = this.modeltohide.bind(this);
-        this.testreducer = this.testreducer.bind(this);
         this.onclickplay = this.onclickplay.bind(this);
 
     }
 
-    testreducer() {
-        console.log(this.props.votes);
-    };
-
     handleVideoshow(event) {
-        console.log(event.target.id);//get target id
+        //get target id
 
         this.state.videos.map((value, key) => {
             //get all video id
@@ -73,32 +61,13 @@ class Threeminsvideos extends React.Component {
             }
 
         });
-
-
-        console.log(document.getElementById(event.target.id).duration);
-
     }
 
-    //add vote to database
-
-
-    toggelVote(yesorno, id, votes) {
-        if (yesorno == 'yes') {
-
-        } else {
-
-        }
-    }
     componentWillMount() {
-        //start page this method will firstly fire
-        //if not authenciate rediret to login from
-        // redirecttologinifnotauth();
-
         var loader = function () {
             setTimeout(function () {
                 window.$('#ftco-loader').removeClass('show');
-                console.log('fff');
-            }, 3000);
+                            }, 3000);
         };
         loader();
 
@@ -129,32 +98,18 @@ class Threeminsvideos extends React.Component {
         })
             .then(res => {
                 if (res.data != 'already voted') {
-                    console.log('%cResponses from server for addvote', "color:blue;font-size:15px");
-                    console.log(res.data)
-                    console.log('%c//Add vote state updated and send to server yeeeehaaaa', "color:#dc3545;font-size:15px");
-                    console.log(this.state.videos.length)
-                    var getcurarrayobjbyid = this.state.videos[curarrayid];
+                                                                                                    var getcurarrayobjbyid = this.state.videos[curarrayid];
                     getcurarrayobjbyid.voted = 'yes';
                     getcurarrayobjbyid.total_vote_count = res.data.total_vote_count;
 
-                    console.log('%c//after change voted value from current object', "color:#dc3545;font-size:10px")
-                    console.log(getcurarrayobjbyid)
-                    console.log('%c//end after deleted voted from current object', "color:#dc3545;font-size:10px")
-                    console.log('%c//get all video objects', "color:#dc3545;font-size:10px")
-
+                                                                                
                     var getallvideosobjects = this.state.videos;
-                    console.log('%c//end get all video objects', "color:#dc3545;font-size:10px")
-                    console.log('%c//updated new objects', "color:#dc3545;font-size:10px")
-                    getallvideosobjects[curarrayid] = getcurarrayobjbyid;
+                                                            getallvideosobjects[curarrayid] = getcurarrayobjbyid;
 
-                    console.log(getallvideosobjects);
-                    console.log('%c//end updated new objects', "color:#dc3545;font-size:10px")
-                    this.setState({videos: getallvideosobjects});
+                                                            this.setState({videos: getallvideosobjects});
 
-                    console.log('%c//end updated new objects', "color:#dc3545;font-size:10px");
-                } else {
-                    console.log("%cResponses from server for addvote '/already voted/'", "color:blue;font-size:15px")
-                }
+                                    } else {
+                                    }
 
 
                 // localStorage.setItem('logintoken',res.data)
@@ -176,60 +131,45 @@ class Threeminsvideos extends React.Component {
         })
             .then(res => {
                 if (res.data != 'deleted') {
-                    console.log('%c//Delete vote state updated and send to server yeeeehaaaa', "color:blue;font-size:15px");
-
+                    
 
                     var getcurarrayobjbyid = this.state.videos[curarrayid];
                     getcurarrayobjbyid.voted = 'no';
                     getcurarrayobjbyid.total_vote_count = res.data.total_vote_count;
-                    console.log('%c//after change voted value from current object', "color:blue;font-size:10px")
-                    console.log(getcurarrayobjbyid)
-                    console.log('%c//end after deleted voted from current object', "color:blue;font-size:10px")
-                    console.log('%c//get all video objects', "color:#dc3545;font-size:10px")
-
+                                                                                
                     var getallvideosobjects = this.state.videos;
-                    console.log('%c//end get all video objects', "color:blue;font-size:10px")
-                    console.log('%c//updated new objects', "color:blue;font-size:10px")
-                    getallvideosobjects[curarrayid] = getcurarrayobjbyid;
+                                                            getallvideosobjects[curarrayid] = getcurarrayobjbyid;
 
-                    console.log(getallvideosobjects);
-                    console.log('%c//end updated new objects', "color:#dc3545;font-size:10px")
-                    this.setState({videos: getallvideosobjects});
-                    console.log('%c//end updated new objects', "color:#dc3545;font-size:10px")
-
+                                                            this.setState({videos: getallvideosobjects});
+                    
 
                 } else {
-                    console.log("%cResponses from server for addvote '/already voted/'", "color:blue;font-size:15px")
-                }
+                                    }
                 // localStorage.setItem('logintoken',res.data)
             })
 
     }
 
     modeltohide(id) {
-        console.log('to model hide');
-        document.getElementById('myModal' + id).classList.remove("show");
-        console.log('remove show');
-
+                document.getElementById('myModal' + id).classList.remove("show");
+        
         document.getElementById('myModal' + id).classList.remove("fade");
-        console.log('remove fade');
-
+        
         document.getElementById('myModal' + id).style.display = "none";
         document.getElementById('myModal' + id).setAttribute("aria-modal", "false");
     }
 
     handleClick(event) {
         // pagination.event
-        console.log(event.target.id)
-        this.setState({
+                this.setState({
             currentPage: event.target.id
         });
         //for reload new src
         this.state.videos.map((todo, index) => {
             if (document.getElementById('to_reload_src' + todo.id) != null) {
 
-                console.log(document.getElementById('to_reload_src' + todo.id).src = apiurl + '/backend/admin/videos/' + todo.link)
-                console.log(document.getElementById('to_reload' + todo.id).load())
+                                document.getElementById('to_reload_src' + todo.id).src = apiurl + '/backend/admin/videos/' + todo.link;
+                                document.getElementById('to_reload' + todo.id).load();
 
             }
         })
@@ -239,8 +179,7 @@ class Threeminsvideos extends React.Component {
     }
 
     onclickplay(id) {
-        console.log(id)
-        return window.location.assign('https://www.ywaymal.com/video_detail?id=' + id);
+                return window.location.assign('https://www.ywaymal.com/video_detail?id=' + id);
     }
 
     getVideos() {
@@ -248,7 +187,7 @@ class Threeminsvideos extends React.Component {
         if (this.state.runvideos) {
             axios({
                 method: 'post',
-                url: apiurl + '/api/Getthreeminutesvideos',
+                url: apiurl + '/api/Oneminvideos',
                 data: {
                     token: localStorage.getItem('logintoken')
                 }, headers: {
@@ -256,19 +195,13 @@ class Threeminsvideos extends React.Component {
                 }
             })
                 .then(res => {
-                    console.log('responses from server for videos');
-                    this.setState({videos: res.data})
-                    console.log(res.data)
-                    this.setState({runvideos: false});
-                    console.log('fef');
-                    console.log(this.state.videos[0].id);
-                    // localStorage.setItem('logintoken',res.data)
+                                        this.setState({videos: res.data})
+                                        this.setState({runvideos: false});
+                                                            // localStorage.setItem('logintoken',res.data)
                 })
-            console.log(this.state.runvideos)
-        }
+                    }
         else {
-            console.log(this.state.videos.length)
-        }
+                    }
 
     }
 
@@ -276,7 +209,6 @@ class Threeminsvideos extends React.Component {
     render() {
         {
             this.getVideos();
-            this.testreducer();
         }
         const name = index => {
             var joined = this.state.videostoplay.concat(index);
@@ -453,16 +385,16 @@ class Threeminsvideos extends React.Component {
                         <div className="col-sm-12">
                             <div className="col-md-12 pt-0 " style={{textAlign: 'center'}}>
                                 <h5 className="yk-title-text" style={{textAlign: 'center'}}>
-                                    Three Minutes Videos </h5>
+                                    One Minute Videos </h5>
                             </div>
 
 
                             {/*// need to creat child component for this section */}
 
                             {/*// need to creat child component for this section */}
-                             <div className="row no-gutters">
-                            {renderTodos}
-                             </div>
+                            <div className="row no-gutters">
+                                {renderTodos}
+                            </div>
 
 
                             <div className="row col-sm-12 mt-5">
@@ -537,21 +469,4 @@ mapStateToProps(state) {
 }
 
 
-var
-    unvotediv = props => ({
-        render: function () {
-            return (
-                <a onClick={this.handleDeleteVote}
-                   class={"btn  btn-sm  btn-danger yk-background"}
-                   style={{color: 'white'}}>
-                    <span class="fa fa-thumbs-down"></span>&nbsp;&nbsp;Unvote&nbsp;{111}
-                </a>
-            );
-        }
-    });
-export default connect(mapStateToProps)
-
-(
-    Threeminsvideos
-)
-;
+export default connect(mapStateToProps)(Oneminvideos);

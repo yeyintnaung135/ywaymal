@@ -51,13 +51,9 @@ class MainSlider extends React.Component {
             }
         })
             .then(res => {
-                console.log('responses from server for sliders');
-
+                
                 this.setState({sliders: res.data})
                 this.setState({runslider: false});
-                // console.log(this.state.sliders[0].id);
-                // localStorage.setItem('logintoken',res.data)
-
             });
 
 
@@ -66,55 +62,42 @@ class MainSlider extends React.Component {
         return (
 
             <div id="carouselExampleControls" class="carousel slide" data-ride="carousel">
-                <div class="carousel-inner yk-car" style={{'borderRadius': '5px'}}>
-                    {/*// need to creat child component for this section */}
+                <div className="carousel-inner yk-car" style={{borderRadius: '5px'}}>
                     {this.state.sliders.map((item, key) => {
                             if (key === 0) {
                                 return (
-                                    <div class="carousel-item active">
+                                    <div className="carousel-item active" key={item.id}>
                                         <Link to={{pathname: "/slider_detail", search: "?slider_id=" + item.id}}>
-
-                                        <img class="d-block w-100 yk-cc"
+                                        <img className="d-block w-100 yk-cc"
                                              src={apiurl + '/backend/admin/news/' + item.images}
                                              alt="First slide"
                                             />
                                         </Link>
 
-                                        <Link class='btn btn-danger' style={{width: '100%',color:'white'}}
+                                        <Link className="btn btn-danger" style={{width: '100%', color: 'white'}}
                                               to={{pathname: "/slider_detail", search: "?slider_id=" + item.id}}>
                                             <EllipsisText text={item.description} length={"85"}/> </Link>
-
-
                                     </div>
-
                                 )
                             }
                             else {
                                 return (
-
-                                    <div class="carousel-item">
+                                    <div className="carousel-item" key={item.id}>
                                         <Link to={{pathname: "/slider_detail", search: "?slider_id=" + item.id}}>
-
-                                        <img class="d-block w-100 yk-cc"
+                                        <img className="d-block w-100 yk-cc"
                                              src={apiurl + '/backend/admin/news/' + item.images}
                                              alt="First slide"
                                              />
                                         </Link>
 
-                                        <Link class='btn btn-danger' style={{width: '100%',color:'white'}}
+                                        <Link className="btn btn-danger" style={{width: '100%', color: 'white'}}
                                               to={{pathname: "/slider_detail", search: "?slider_id=" + item.id}}>
                                             <EllipsisText text={item.description} length={"85"}/> </Link>
-
-
                                     </div>
                                 )
-
                             }
                         }
                     )}
-                    {/*// need to creat child component for this section */}
-
-
                 </div>
                 <a class="carousel-control-prev" href="#carouselExampleControls" role="button" data-slide="prev">
                     <span class="carousel-control-prev-icon" aria-hidden="true"></span>

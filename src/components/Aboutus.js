@@ -14,19 +14,11 @@ import Categories from "./Categories";
 import Header_menu_cat from "./Header_menu_cat";
 import Footerpage from "./footerpage";
 import Topnews from "./topnews";
-import apiurl from "../helpers/apiurl"
-import {redirecttologinifnotauth} from '../helpers/redirecttologinifnotauth'
 import Ads from "./Ads";
 
 
 //this is create component with reactcomponent that is called stateful components
 class Aboutus extends React.Component {
-    componentWillMount() {
-        // redirecttologinifnotauth();
-
-    }
-
-
     render() {
         return (
             <div>
@@ -45,11 +37,11 @@ class Aboutus extends React.Component {
                     {/*About Us Section*/}
 
                     <div className="col-12 col-md-8 pr-0 ml-3 ml-sm-0">
-                        <div class="col-md-12" style={{textAlign: 'center'}}>
-                            <h5 class="mb-1 yk-title-text" style={{textAling: 'center'}}>About Us</h5>
+                        <div className="col-md-12" style={{textAlign: 'center'}}>
+                            <h5 className="mb-1 yk-title-text" style={{textAlign: 'center'}}>About Us</h5>
                         </div>
                         <br></br>
-                        <div class="row col-sm-12 pr-0">
+                        <div className="row col-sm-12 pr-0">
                             <div style={{paddingTop: '23p',color:'black'}}>
 
                                     <p>We develope a website, ACVC (Anonymous Comments & Vote for Candidates), for the
@@ -68,13 +60,13 @@ class Aboutus extends React.Component {
                                     </p>
                                     <br></br>
 
-                                    <div class="col-md-12" style={{textAlign: 'center'}}>
-                                        <h6 class="mb-1 yk-title-text" style={{textAling: 'center'}}>Our Team</h6>
+                                    <div className="col-md-12" style={{textAlign: 'center'}}>
+                                        <h6 className="mb-1 yk-title-text" style={{textAlign: 'center'}}>Our Team</h6>
                                     </div>
                                     <br></br>
                                     <br></br>
-                                    <div class="row col-sm-12">
-                                        <div class="col-md-12 col-lg-6">
+                                    <div className="row col-sm-12">
+                                        <div className="col-md-12 col-lg-6">
                                             <div>
                                                 <img src={process.env.PUBLIC_URL + '/images/myn.jpg'}
                                                      style={{width: '100%', borderRadius: '22px',height: '222px'}}/>
@@ -86,7 +78,7 @@ class Aboutus extends React.Component {
                                                 <p>Founder Media-Based Political Analyst
                                                 </p>                                                </div>
                                         </div>
-                                        <div class=" col-md-12 col-lg-6 ">
+                                        <div className=" col-md-12 col-lg-6 ">
                                             <div>
                                                 <img src={process.env.PUBLIC_URL + '/images/klc.jpg'}
                                                      style={{width: '100%', borderRadius: '22px',height: '222px'}}/>
@@ -108,15 +100,15 @@ class Aboutus extends React.Component {
 
 <br></br>
 
-                                <ul class="ftco-social d-flex">
-                                    <li class="ftco-animate fadeInUp ftco-animated"><a href="#"><span
-                                        class="icon-twitter"></span></a></li>
-                                    <li class="ftco-animate fadeInUp ftco-animated"><a href="#"><span
-                                        class="icon-facebook"></span></a></li>
-                                    <li class="ftco-animate fadeInUp ftco-animated"><a href="#"><span
-                                        class="icon-google-plus"></span></a></li>
-                                    <li class="ftco-animate fadeInUp ftco-animated"><a href="#"><span
-                                        class="icon-instagram"></span></a></li>
+                                <ul className="ftco-social d-flex">
+                                    <li className="ftco-animate fadeInUp ftco-animated"><a href="#"><span
+                                        className="icon-twitter"></span></a></li>
+                                    <li className="ftco-animate fadeInUp ftco-animated"><a href="#"><span
+                                        className="icon-facebook"></span></a></li>
+                                    <li className="ftco-animate fadeInUp ftco-animated"><a href="#"><span
+                                        className="icon-google-plus"></span></a></li>
+                                    <li className="ftco-animate fadeInUp ftco-animated"><a href="#"><span
+                                        className="icon-instagram"></span></a></li>
                                 </ul>
                             </div>
                         </div>

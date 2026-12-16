@@ -16,20 +16,14 @@ import Topnews from "./topnews";
 import Categories from "./Categories";
 import Ads from "./Ads";
 import Header_menu_cat from "./Header_menu_cat";
-import MainSlider from "./MainSlider";
 import Footerpage from "./footerpage";
 import apiurl from "../helpers/apiurl";
-import Addvotetoserver from "../helpers/Addvotetoserver";
 import {connect} from 'react-redux';
 import axios from "axios";
-import {Link} from "react-router-dom";
-import {redirecttologinifnotauth} from '../helpers/redirecttologinifnotauth'
-import Tooglevoteform from "./togglevoteform";
-import {FacebookShareButton} from 'react-share';
 import EllipsisText from "react-ellipsis-text";
 
 
-class Homepage extends React.Component {
+class Threeminsvideos extends React.Component {
 
     constructor(props, context) {
         super(props, context);
@@ -41,26 +35,20 @@ class Homepage extends React.Component {
             voteds: [],
             runvideos: true,
             currentPage: 1,//current page
-            todosPerPage: 5,//contents per page
+            todosPerPage: 12,//contents per page
 
         }
         this.handleVideoshow = this.handleVideoshow.bind(this);
         this.handleClick = this.handleClick.bind(this);
         this.handleAddVote = this.handleAddVote.bind(this);
         this.handleDeleteVote = this.handleDeleteVote.bind(this);
-        this.toggelVote = this.toggelVote.bind(this);
         this.modeltohide = this.modeltohide.bind(this);
-        this.testreducer = this.testreducer.bind(this);
         this.onclickplay = this.onclickplay.bind(this);
 
     }
 
-    testreducer() {
-        console.log(this.props.votes);
-    };
-
     handleVideoshow(event) {
-        console.log(event.target.id);//get target id
+        //get target id
 
         this.state.videos.map((value, key) => {
             //get all video id
@@ -73,36 +61,15 @@ class Homepage extends React.Component {
             }
 
         });
-
-
-        console.log(document.getElementById(event.target.id).duration);
-
     }
 
-    //add vote to database
-
-
-    toggelVote(yesorno, id, votes) {
-        if (yesorno == 'yes') {
-
-        } else {
-
-        }
-    }
     componentWillMount() {
-
-        //start page this method will firstly fire
-        //if not authenciate rediret to login from
-        // redirecttologinifnotauth();
-
         var loader = function () {
             setTimeout(function () {
                 window.$('#ftco-loader').removeClass('show');
-                console.log('fff');
-            }, 3000);
+                            }, 3000);
         };
         loader();
-
 
         if (document.referrer.includes('video_detail') || document.referrer.includes('news_detail')) {
             {
@@ -118,11 +85,6 @@ class Homepage extends React.Component {
             }
         }
     }
-    componentDidMount(){
-
-
-
-    }
 
     handleAddVote(curarrayid, videoid) {
         return axios({
@@ -136,32 +98,18 @@ class Homepage extends React.Component {
         })
             .then(res => {
                 if (res.data != 'already voted') {
-                    console.log('%cResponses from server for addvote', "color:blue;font-size:15px");
-                    console.log(res.data)
-                    console.log('%c//Add vote state updated and send to server yeeeehaaaa', "color:#dc3545;font-size:15px");
-                    console.log(this.state.videos.length)
-                    var getcurarrayobjbyid = this.state.videos[curarrayid];
+                                                                                                    var getcurarrayobjbyid = this.state.videos[curarrayid];
                     getcurarrayobjbyid.voted = 'yes';
                     getcurarrayobjbyid.total_vote_count = res.data.total_vote_count;
 
-                    console.log('%c//after change voted value from current object', "color:#dc3545;font-size:10px")
-                    console.log(getcurarrayobjbyid)
-                    console.log('%c//end after deleted voted from current object', "color:#dc3545;font-size:10px")
-                    console.log('%c//get all video objects', "color:#dc3545;font-size:10px")
-
+                                                                                
                     var getallvideosobjects = this.state.videos;
-                    console.log('%c//end get all video objects', "color:#dc3545;font-size:10px")
-                    console.log('%c//updated new objects', "color:#dc3545;font-size:10px")
-                    getallvideosobjects[curarrayid] = getcurarrayobjbyid;
+                                                            getallvideosobjects[curarrayid] = getcurarrayobjbyid;
 
-                    console.log(getallvideosobjects);
-                    console.log('%c//end updated new objects', "color:#dc3545;font-size:10px")
-                    this.setState({videos: getallvideosobjects});
+                                                            this.setState({videos: getallvideosobjects});
 
-                    console.log('%c//end updated new objects', "color:#dc3545;font-size:10px");
-                } else {
-                    console.log("%cResponses from server for addvote '/already voted/'", "color:blue;font-size:15px")
-                }
+                                    } else {
+                                    }
 
 
                 // localStorage.setItem('logintoken',res.data)
@@ -183,60 +131,45 @@ class Homepage extends React.Component {
         })
             .then(res => {
                 if (res.data != 'deleted') {
-                    console.log('%c//Delete vote state updated and send to server yeeeehaaaa', "color:blue;font-size:15px");
-
+                    
 
                     var getcurarrayobjbyid = this.state.videos[curarrayid];
                     getcurarrayobjbyid.voted = 'no';
                     getcurarrayobjbyid.total_vote_count = res.data.total_vote_count;
-                    console.log('%c//after change voted value from current object', "color:blue;font-size:10px")
-                    console.log(getcurarrayobjbyid)
-                    console.log('%c//end after deleted voted from current object', "color:blue;font-size:10px")
-                    console.log('%c//get all video objects', "color:#dc3545;font-size:10px")
-
+                                                                                
                     var getallvideosobjects = this.state.videos;
-                    console.log('%c//end get all video objects', "color:blue;font-size:10px")
-                    console.log('%c//updated new objects', "color:blue;font-size:10px")
-                    getallvideosobjects[curarrayid] = getcurarrayobjbyid;
+                                                            getallvideosobjects[curarrayid] = getcurarrayobjbyid;
 
-                    console.log(getallvideosobjects);
-                    console.log('%c//end updated new objects', "color:#dc3545;font-size:10px")
-                    this.setState({videos: getallvideosobjects});
-                    console.log('%c//end updated new objects', "color:#dc3545;font-size:10px")
-
+                                                            this.setState({videos: getallvideosobjects});
+                    
 
                 } else {
-                    console.log("%cResponses from server for addvote '/already voted/'", "color:blue;font-size:15px")
-                }
+                                    }
                 // localStorage.setItem('logintoken',res.data)
             })
 
     }
 
     modeltohide(id) {
-        console.log('to model hide');
-        document.getElementById('myModal' + id).classList.remove("show");
-        console.log('remove show');
-
+                document.getElementById('myModal' + id).classList.remove("show");
+        
         document.getElementById('myModal' + id).classList.remove("fade");
-        console.log('remove fade');
-
+        
         document.getElementById('myModal' + id).style.display = "none";
         document.getElementById('myModal' + id).setAttribute("aria-modal", "false");
     }
 
     handleClick(event) {
         // pagination.event
-        console.log(event.target.id)
-        this.setState({
+                this.setState({
             currentPage: event.target.id
         });
         //for reload new src
         this.state.videos.map((todo, index) => {
             if (document.getElementById('to_reload_src' + todo.id) != null) {
 
-                console.log(document.getElementById('to_reload_src' + todo.id).src = apiurl + '/backend/admin/videos/' + todo.link)
-                console.log(document.getElementById('to_reload' + todo.id).load())
+                                document.getElementById('to_reload_src' + todo.id).src = apiurl + '/backend/admin/videos/' + todo.link;
+                                document.getElementById('to_reload' + todo.id).load();
 
             }
         })
@@ -246,8 +179,7 @@ class Homepage extends React.Component {
     }
 
     onclickplay(id) {
-        console.log(id)
-        return window.location.assign('https://www.ywaymal.com/video_detail?id=' + id);
+                return window.location.assign('https://www.ywaymal.com/video_detail?id=' + id);
     }
 
     getVideos() {
@@ -255,7 +187,7 @@ class Homepage extends React.Component {
         if (this.state.runvideos) {
             axios({
                 method: 'post',
-                url: apiurl + '/api/getvideos',
+                url: apiurl + '/api/Getthreeminutesvideos',
                 data: {
                     token: localStorage.getItem('logintoken')
                 }, headers: {
@@ -263,19 +195,13 @@ class Homepage extends React.Component {
                 }
             })
                 .then(res => {
-                    console.log('responses from server for videos');
-                    this.setState({videos: res.data})
-                    console.log(res.data)
-                    this.setState({runvideos: false});
-                    console.log('fef');
-                    console.log(this.state.videos[0].id);
-                    // localStorage.setItem('logintoken',res.data)
+                                        this.setState({videos: res.data})
+                                        this.setState({runvideos: false});
+                                                            // localStorage.setItem('logintoken',res.data)
                 })
-            console.log(this.state.runvideos)
-        }
+                    }
         else {
-            console.log(this.state.videos.length)
-        }
+                    }
 
     }
 
@@ -283,7 +209,6 @@ class Homepage extends React.Component {
     render() {
         {
             this.getVideos();
-            this.testreducer();
         }
         const name = index => {
             var joined = this.state.videostoplay.concat(index);
@@ -299,8 +224,8 @@ class Homepage extends React.Component {
         const currentTodos = videos.slice(indexOfFirstTodo, indexOfLastTodo)
         const renderTodos = currentTodos.map((todo, index) => {
             return (
-                <div className="row mb-5 " id="toscroll">
-                    <div className="col-sm-12 col-md-12 col-xl-5 video-thumbnail"
+                <div className="mb-5 col-12 col-sm-6 col-lg-4 pl-2" id="toscroll">
+                    <div className="row video-thumbnail no-gutters"
                          onClick={() => this.onclickplay(todo.id)}>
                         <img className="" src={apiurl + '/backend/admin/videos/images/' + todo.image}
                              style={{width: '100%', height: 'auto'}}/>
@@ -308,44 +233,38 @@ class Homepage extends React.Component {
                             <a href="#">{todo.created_at}</a>
                         </div>
                     </div>
-                    <div className="text mt-3  col-sm-12 col-xl-7" style={{padding: '0px'}}>
+                    <div className="text mt-3 row  no-gutters" style={{padding: '0px',display:'block'}}>
                         <div className="text-center" style={{
-                            fontSize: '18px',
+                            fontSize: '16px',
                             color: 'black',
                             fontWeight: 'bold'
-                        }}> {todo.title}</div>
-                        <br></br>
-                        <div className="meta mb-2 sm-12">
-                            <div className="pr-sm-5">
+                        }}> <EllipsisText text={todo.title} length={"40"}/></div>
 
-                                <p style={{color:'black'}}>
-                                    {(() => {
-                                        if (todo.description !== '') {
-                                            return (
-                                                <EllipsisText text={todo.description} length={"85"}/>
+                        <div className="text-center" style={{
+                            clear:'both',
+                            fontSize: '14px',
+                            color: 'rgb(148, 143, 143)',
+                            fontWeight: 'bold'
+                        }}>   {(() => {
+                            if (todo.person !== '') {
+                                return (
+                                    <EllipsisText text={todo.person} length={"85"}/>
 
-                                            )
-                                        } else {
-                                            return (
-                                                <div>{todo.description}</div>
-                                            )
-                                        }
-                                    })()}
-                                </p>
-
-                                <br></br>
-
-
-                            </div>
-
-
+                                )
+                            } else {
+                                return (
+                                    <div>{todo.person}</div>
+                                )
+                            }
+                        })()}
                         </div>
+
 
                         <div className="meta mb-2 sm-12 d-flex justify-content-center ">
 
                             {/*<Link to={{pathname: "/video_detail", search: "?id=" + todo.id}}*/}
-                                  {/*class="btn btn-sm btn-danger yk-background">*/}
-                                {/*See Detail... <span class="fa fa-arrow-circle-right"></span>*/}
+                            {/*class="btn btn-sm btn-danger yk-background">*/}
+                            {/*See Detail... <span class="fa fa-arrow-circle-right"></span>*/}
                             {/*</Link>*/}
 
                         </div>
@@ -364,7 +283,7 @@ class Homepage extends React.Component {
 
                                     <button type="button" class="close" data-dismiss="modal">&times;</button>
                                 </div>
-                                 {/*<!-- Modal body -->*/}
+                                {/*<!-- Modal body -->*/}
                                 <div class="modal-body">
                                     <div class="fb-share-button" onClick={() => this.modeltohide(todo.id)}
                                          class="btn btn-info"
@@ -462,24 +381,20 @@ class Homepage extends React.Component {
                     <Categories/>
                     {/*end categories section*/}
                     <div className="col-sm-12 col-md-6 col-lg-8" >
-                        {/*Selider section*/}
-                        <MainSlider/>
-                        {/*end slider section*/}
-                        <div className="col-sm-12" style={{borderBottom: '2px solid #f1e6be'}}>&nbsp;</div>
+
                         <div className="col-sm-12">
-                            <div className="col-sm-12">&nbsp;</div>
-                            <div className="col-md-12" style={{textAlign: 'center'}}>
-                                <h5 className="mb-1 yk-title-text" style={{textAlign: 'center'}}>
-                                    Videos </h5>
+                            <div className="col-md-12 pt-0 " style={{textAlign: 'center'}}>
+                                <h5 className="yk-title-text" style={{textAlign: 'center'}}>
+                                    Three Minutes Videos </h5>
                             </div>
-                            <div className="col-sm-12">&nbsp;</div>
 
 
                             {/*// need to creat child component for this section */}
 
                             {/*// need to creat child component for this section */}
-
+                             <div className="row no-gutters">
                             {renderTodos}
+                             </div>
 
 
                             <div className="row col-sm-12 mt-5">
@@ -554,21 +469,4 @@ mapStateToProps(state) {
 }
 
 
-var
-    unvotediv = props => ({
-        render: function () {
-            return (
-                <a onClick={this.handleDeleteVote}
-                   class={"btn  btn-sm  btn-danger yk-background"}
-                   style={{color: 'white'}}>
-                    <span class="fa fa-thumbs-down"></span>&nbsp;&nbsp;Unvote&nbsp;{111}
-                </a>
-            );
-        }
-    });
-export default connect(mapStateToProps)
-
-(
-    Homepage
-)
-;
+export default connect(mapStateToProps)(Threeminsvideos);

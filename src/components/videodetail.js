@@ -21,6 +21,7 @@ import MetaTags from "react-meta-tags";
 import axios from 'axios';
 
 import {redirecttologinifnotauth} from '../helpers/redirecttologinifnotauth';
+import { initUiEffects } from '../helpers/initUiEffects';
 import Ads from "./Ads";
 
 
@@ -45,27 +46,12 @@ class Videodetail extends React.Component {
     }
 
     componentWillMount() {
-        //redirect if not authenciate
-        // redirecttologinifnotauth();
         this.getvideodetail();
-        window.$(document).ready(function () {
-            window.$(".uni").click(function(){
-                window.$('.changeMe').css("font-family","Masterpiece Uni Sans,Myanmar3");
-                console.log('font change');
-            });
-            window.$(".zaw").click(function(){
-                window.$('.changeMe').css("font-family","Zawgyi-One");
-                console.log('font change');
-
-            });
-        });
-
         this.getvideocomments();
     }
 
     handleDeleteComment(video_id, cmt_id) {
-        console.log('delete cmt fired');
-        return axios({
+                return axios({
             method: 'post',
             url: apiurl + '/api/deletevideocomments',
             data: {
@@ -77,8 +63,7 @@ class Videodetail extends React.Component {
         })
             .then(res => {
                 if (res.data != 'deleted') {
-                    console.log(res);
-                    //re set comments updated data
+                                        //re set comments updated data
                     this.setState({comments: res.data});
 
 
@@ -90,8 +75,7 @@ class Videodetail extends React.Component {
 
 
                 } else {
-                    console.log('Deleted');
-
+                    
                 }
 
             })
@@ -100,8 +84,7 @@ class Videodetail extends React.Component {
     handleAddComment(video_id) {
         redirecttologinifnotauth();
 
-        console.log('//fire handle add comment to server')
-        if (this.refs.comment_textarea.value != '') {
+                if (this.refs.comment_textarea.value != '') {
             return axios({
                 method: 'post',
                 url: apiurl + '/api/addvideocomments',
@@ -113,10 +96,7 @@ class Videodetail extends React.Component {
                 }
             })
                 .then(res => {
-                    console.log('add comment fired');
-                    console.log(res.data);
-                    console.log(this.refs.comment_textarea.value)
-
+                                                            
                     //get all comments from state comment and set new object from server with array unshift
                     //unshift will set new obj to the top position of the comments array
                     var allcmts = this.state.comments;
@@ -135,14 +115,12 @@ class Videodetail extends React.Component {
 
                 })
         } else {
-            console.log('textarea is empty');
-        }
+                    }
 
     }
 
     getvideocomments() {
-        console.log('video comment fire');
-        return axios({
+                return axios({
             method: 'post',
             url: apiurl + '/api/getallcomments',
             data: {
@@ -152,9 +130,7 @@ class Videodetail extends React.Component {
             }
         })
             .then(res => {
-                console.log('response server for comments')
-                console.log(res);
-                this.setState({comments: res.data})
+                                                this.setState({comments: res.data})
                 window.scrollTo(0, 0);
 
 
@@ -179,10 +155,7 @@ class Videodetail extends React.Component {
         })
             .then(res => {
                 if (res.data != 'already voted') {
-                    console.log('%cResponses from server for addvote', "color:blue;font-size:15px");
-                    console.log(res.data)
-                    console.log('%c//Add vote state updated and send to server yeeeehaaaa', "color:#dc3545;font-size:15px");
-                    var getcurobj = this.state.video;
+                                                                                var getcurobj = this.state.video;
                     getcurobj.voted = 'yes';
                     getcurobj.total_vote_count = res.data.total_vote_count;
                     this.setState({video: getcurobj});
@@ -190,8 +163,7 @@ class Videodetail extends React.Component {
 
                 } else {
                     this.state.video.voted='yes';
-                    console.log("%cResponses from server for addvote '/already voted/'", "color:blue;font-size:15px")
-                }
+                                    }
 
 
                 // localStorage.setItem('logintoken',res.data)
@@ -211,33 +183,20 @@ class Videodetail extends React.Component {
         })
             .then(res => {
                 if (res.data != 'deleted') {
-                    console.log('%cResponses from server for addvote', "color:blue;font-size:15px");
-                    console.log(res.data)
-                    console.log('%c//Add vote state updated and send to server yeeeehaaaa', "color:#dc3545;font-size:15px");
-                    var getcurobj = this.state.video;
+                                                                                var getcurobj = this.state.video;
                     getcurobj.voted = 'no';
                     getcurobj.total_vote_count = res.data.total_vote_count;
 
-                    console.log('%c//after change voted value from current object', "color:#dc3545;font-size:10px")
-                    console.log(getcurobj)
-                    console.log('%c//end after deleted voted from current object', "color:#dc3545;font-size:10px")
-                    console.log('%c//get all video objects', "color:#dc3545;font-size:10px")
-
+                                                                                
                     var getallvideosobjects = this.state.video;
-                    console.log('%c//end get all video objects', "color:#dc3545;font-size:10px")
-                    console.log('%c//updated new objects', "color:#dc3545;font-size:10px")
-                    getallvideosobjects = getcurobj;
+                                                            getallvideosobjects = getcurobj;
 
-                    console.log(getallvideosobjects);
-                    console.log('%c//end updated new objects', "color:#dc3545;font-size:10px")
-                    this.setState({videos: getallvideosobjects});
+                                                            this.setState({videos: getallvideosobjects});
 
-                    console.log('%c//end updated new objects', "color:#dc3545;font-size:10px")
-
+                    
 
                 } else {
-                    console.log("%cResponses from server for addvote '/already voted/'", "color:blue;font-size:15px")
-                }
+                                    }
 
 
                 // localStorage.setItem('logintoken',res.data)
@@ -261,10 +220,8 @@ class Videodetail extends React.Component {
                 }
             })
                 .then(res => {
-                    console.log('responses from server for videos');
-                    this.setState({video: res.data})
-                    console.log(this.state.video)
-                    localStorage.setItem('video_link', res.data.link)
+                                        this.setState({video: res.data})
+                                        localStorage.setItem('video_link', res.data.link)
                     this.setState({runvideos: false});
                     //this is because we need to html5 player unless this player restore from cache it is not good for new videos
                     document.getElementById('to_reload_src').src = apiurl + '/backend/admin/videos/' + res.data.link;
@@ -280,13 +237,10 @@ class Videodetail extends React.Component {
 
     modeltohide(id,link,image,name,desc) {
 
-        console.log('to model hide');
-        document.getElementById('myModal' + id).classList.remove("show");
-        console.log('remove show');
-
+                document.getElementById('myModal' + id).classList.remove("show");
+        
         document.getElementById('myModal' + id).classList.remove("fade");
-        console.log('remove fade');
-
+        
         document.getElementById('myModal' + id).style.display = "none";
         document.getElementById('myModal' + id).setAttribute("aria-modal", "false");
 
@@ -295,101 +249,8 @@ class Videodetail extends React.Component {
 
 
     componentDidMount() {
-
-        window.AOS.init({
-            duration: 800,
-            easing: 'slide'
-        });
-
-        var loader = function () {
-            setTimeout(function () {
-                window.$('#ftco-loader').removeClass('show');
-                console.log('fff');
-            }, 1000);
-        };
-        loader();
-        var counter = function () {
-            console.log('way point')
-            window.$('#section-counter').waypoint(function (direction) {
-                if (direction === 'down' && !window.$(this.element).hasClass('ftco-animated')) {
-                    var comma_separator_number_step = window.$.animateNumber.numberStepFactories.separator(',')
-                    window.$('.number').each(function () {
-                        console.log('way point')
-                        var $this = window.$(this),
-                            num = $this.data('number');
-                        console.log(num);
-                        $this.animateNumber(
-                            {
-                                number: num,
-                                numberStep: comma_separator_number_step
-                            }, 7000
-                        );
-                    });
-
-                }
-
-            }, {offset: '95%'});
-
-        }
-        counter();
-        var contentWayPoint = function () {
-            var i = 0;
-            window.$('.ftco-animate').waypoint(function (direction) {
-
-                if (direction === 'down' && !window.$(this.element).hasClass('ftco-animated')) {
-
-                    i++;
-
-                    window.$(this.element).addClass('item-animate');
-                    setTimeout(function () {
-
-                        window.$('body .ftco-animate.item-animate').each(function (k) {
-                            var el = window.$(this);
-                            setTimeout(function () {
-                                var effect = el.data('animate-effect');
-                                if (effect === 'fadeIn') {
-                                    el.addClass('fadeIn ftco-animated');
-                                } else if (effect === 'fadeInLeft') {
-                                    el.addClass('fadeInLeft ftco-animated');
-                                } else if (effect === 'fadeInRight') {
-                                    el.addClass('fadeInRight ftco-animated');
-                                } else {
-                                    el.addClass('fadeInUp ftco-animated');
-                                }
-                                el.removeClass('item-animate');
-                            }, k * 50, 'easeInOutExpo');
-                        });
-
-                    }, 1000);
-
-                }
-
-            }, {offset: '95%'});
-        };
-        contentWayPoint();
-        window.$(document).ready(function () {
-
-            if ((window.screen.width < 900)) {
-// if screen size is 1025px wide or larger
-                window.$(".collapse").removeClass('show'); // you can also use $(".yourClass").hide();
-            }
-
-        });
-        window.$(".yk-btn[data-id]").click(function () {
-            var dyn = window.$(this).attr("data-id");
-            if (window.$("#" + dyn).hasClass("yk-btn-active")) {
-                window.$("#" + dyn).removeClass("yk-btn-active")
-
-            } else {
-                window.$("#" + dyn).addClass("yk-btn-active")
-
-            }
-
-            console.log(dyn)
-        });
-        console.log('start')
+        initUiEffects();
     }
-
 
     render() {
        //for facebook meta data
@@ -526,7 +387,7 @@ class Videodetail extends React.Component {
                         </div>
 
 
-                        <div className="col-sm-12" style={{borderBottom: '4px solid #f1e6be!important'}}>&nbsp;</div>
+                        <div className="col-sm-12" style={{borderBottom: '4px solid #f1e6be'}}>&nbsp;</div>
                         <br></br>
 
 
@@ -650,22 +511,17 @@ class Videodetail extends React.Component {
                         }
 
 
-                    </
-                        div>
+                    </div>
                     {/*End About Us Section*/}
 
-
-                    {/*top new and ads section*/
-                    }
+                    {/*top new and ads section*/}
                     <div className="col-12 col-sm-12 col-md-3 col-lg-2">
                         <Ads/>
                         <Topnews/>
 
                     </div>
-                    {/*top new and ads section*/
-                    }
-                </
-                    div>
+                    {/*top new and ads section*/}
+                </div>
                 {/*body section*/}
 
                 <section className="ftco-section">

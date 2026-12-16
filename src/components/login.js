@@ -14,10 +14,9 @@ class Login extends React.Component {
         super(props);
     }
     componentWillMount() {
-        //start page this method will firstly fire
         checkauth();
-        console.log(apiurl)
     }
+
     PostData(uri, userData) {
         let BaseURL = apiurl+'/api/';
 
@@ -34,9 +33,7 @@ class Login extends React.Component {
             .then(res => {
 
                 // store token and status in client
-                console.log('response from laravel server');
-                console.log(res.data);
-                localStorage.setItem('logintoken', res.data.token)
+                                                localStorage.setItem('logintoken', res.data.token)
 
                 localStorage.setItem('loginstatus', 'yes')
                 if (localStorage.getItem('loginstatus') == 'yes') {
@@ -50,10 +47,7 @@ class Login extends React.Component {
                 }
 
             })
-        console.log('send to server')
     }
-
-
 
     Singup(res, type) {
 
@@ -74,28 +68,15 @@ class Login extends React.Component {
             if (Datatopost) {
                 // if retrieve data is not empty
 
-                this.PostData('viewer_register', Datatopost).then((result) => {
-                    // if server can response data and token
-                    let serverresponsedata = result;
-                    // u need to store token in reducer and use this every request
-                    // return window.location.assign('home');
-
-                    console.log('store token in reducer ')
-                });
-            } else {
-                //will pop up something wrong
-                console.log('show something wrong error')
-
+                this.PostData('viewer_register', Datatopost);
             }
         }
-        console.log('Sign up function')
     }
+
     responseFacebook = (response) => {
-        console.log('facebook function fire ')
-        // this is facebook callback function
+                // this is facebook callback function
         //and then i call many function to store data to server and get token
-        console.log(response);
-        this.Singup(response, 'facebook');
+                this.Singup(response, 'facebook');
     }
     render() {
         return (
@@ -112,14 +93,7 @@ class Login extends React.Component {
                     autoLoad={false}
                     fields="name,email,picture"
                     callback={this.responseFacebook}/>
-                    {/*<button type="button" className="btn btn-info" onClick={()=>responseFacebook('fe')}>test</button>*/}
                     <br/><br/>
-                    {/*for facebook button*/}
-                    {/*<FacebookLogin*/}
-                    {/*appId="391014331559972"*/}
-                    {/*autoLoad={true}*/}
-                    {/*fields="name,email,picture"*/}
-                    {/*callback={responseFacebook}/>*/}
                 </div>
 
 
@@ -129,14 +103,5 @@ class Login extends React.Component {
 
     }
 }
-
-// function mapStateToProps(state){
-//     //mastatetoprops is buildin function from react-redux pass store to component
-//     //this is own reducer for this component
-//     return {
-//         data:state.socialfacebook
-//     }
-// }
-
 
 export default Login
